@@ -2,9 +2,9 @@
 
   <PropertyGroup>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <DefaultNetTargetFramework>net6.0</DefaultNetTargetFramework>
+    <DefaultNetTargetFramework>net10.0</DefaultNetTargetFramework>
     <DefaultTargetFramework>netstandard2.1</DefaultTargetFramework>
-    <DefaultTestTargetFramework>net6.0</DefaultTestTargetFramework>
+    <DefaultTestTargetFramework>net10.0</DefaultTestTargetFramework>
     <Deterministic>true</Deterministic>
     <LangVersion>default</LangVersion>
     <SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
