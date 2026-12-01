@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>$(DefaultTargetFramework)</TargetFramework>
     <Version>1.1.1</Version>
+    <Configurations>Debug;Release;Deploy;Deploy</Configurations>
   </PropertyGroup>
 
   <ItemGroup>

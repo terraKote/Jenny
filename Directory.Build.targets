@@ -1,16 +1,51 @@
 <Project>
 
-  <PropertyGroup Label="NuGet">
-    <Authors>Simon Schmid</Authors>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageIcon>icon.png</PackageIcon>
-    <PackageProjectUrl>https://github.com/sschmid/Jenny</PackageProjectUrl>
-    <Company>Desperate Devs</Company>
-    <Description>$(AssemblyName)</Description>
-    <Copyright>Simon Schmid</Copyright>
-    <PackageTags>Jenny, CodeGen, CodeGeneration, DesperateDevs, Desperate, Devs</PackageTags>
-    <RepositoryUrl>https://github.com/sschmid/Jenny</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
-  </PropertyGroup>
+    <PropertyGroup Label="NuGet">
+        <Authors>Simon Schmid</Authors>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageIcon>icon.png</PackageIcon>
+        <PackageProjectUrl>https://github.com/sschmid/Jenny</PackageProjectUrl>
+        <Company>Desperate Devs</Company>
+        <Description>$(AssemblyName)</Description>
+        <Copyright>Simon Schmid</Copyright>
+        <PackageTags>Jenny, CodeGen, CodeGeneration, DesperateDevs, Desperate, Devs</PackageTags>
+        <RepositoryUrl>https://github.com/sschmid/Jenny</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+    </PropertyGroup>
+
+    <Target Name="DeployUnityAssembly"
+            AfterTargets="Build"
+            Condition="'$(DeployArtifacts)' == 'true'
+                   And '@(DeploymentPaths)' != ''
+                   And '$(DesignTimeBuild)' != 'true'">
+
+        <ItemGroup>
+            <DeploymentArtifacts Include="$(TargetPath)"/>
+
+            <DeploymentArtifacts
+                    Include="$(TargetDir)$(TargetName).pdb"
+                    Condition="Exists('$(TargetDir)$(TargetName).pdb')"/>
+
+            <DeploymentArtifacts
+                    Include="$(TargetDir)$(TargetName).xml"
+                    Condition="Exists('$(TargetDir)$(TargetName).xml')"/>
+
+            <DeploymentArtifacts
+                    Include="@(ReferenceCopyLocalPaths)"
+                    Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'"/>
+        </ItemGroup>
+
+        <MakeDir Directories="@(DeploymentPaths)"/>
+
+        <Copy
+                SourceFiles="@(DeploymentArtifacts)"
+                DestinationFolder="%(DeploymentPaths.Identity)"
+                SkipUnchangedFiles="true"/>
+
+        <Message
+                Text="Deployed $(TargetName) and dependencies to %(DeploymentPaths.Identity)"
+                Importance="high"/>
+
+    </Target>
 
 </Project>

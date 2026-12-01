@@ -1,12 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>$(DefaultTargetFramework)</TargetFramework>
-    <Version>1.0.3</Version>
-  </PropertyGroup>
+    <PropertyGroup>
+        <TargetFramework>$(DefaultTargetFramework)</TargetFramework>
+        <Version>1.0.3</Version>
+        <Configurations>Debug;Release;Deploy;Deploy</Configurations>
+    </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="DesperateDevs.Extensions" Version="3.*" />
-  </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="DesperateDevs.Extensions" Version="3.*" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <DeploymentPaths Include="$(RepositoryRoot)packages/unity/com.terrakote.jenny.core/Editor/Plugins" />
+
+        <DeploymentPaths Include="$(RepositoryRoot)artifacts/jenny" />
+    </ItemGroup>
 
 </Project>

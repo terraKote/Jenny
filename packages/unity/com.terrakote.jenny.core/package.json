@@ -1,0 +1,6 @@
+{
+  "name": "com.terrakote.jenny.core",
+  "version": "1.0.0",
+  "displayName": "Jenny and Jenny.Generator for Unity Editor",
+  "description": "Jenny and Jenny.Generator wrapper package for Unity Editor"
+}

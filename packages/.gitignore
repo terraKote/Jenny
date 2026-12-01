@@ -1,0 +1,11 @@
+# Generated Jenny binary package outputs
+**/Editor/Plugins/**/*.dll
+**/Editor/Plugins/**/*.dll.meta
+**/Editor/Plugins/**/*.pdb
+**/Editor/Plugins/**/*.pdb.meta
+**/Editor/Plugins/**/*.xml
+**/Editor/Plugins/**/*.xml.meta
+**/Editor/Plugins/**/*.deps.json
+**/Editor/Plugins/**/*.deps.json.meta
+**/Editor/Plugins/**/*.runtimeconfig.json
+**/Editor/Plugins/**/*.runtimeconfig.json.meta

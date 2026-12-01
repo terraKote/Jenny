@@ -1,0 +1,9 @@
+{
+  "name": "com.terrakote.jenny.generator.editor",
+  "version": "1.2.0",
+  "displayName": "Jenny Generator for Unity Editor",
+  "description": "Jenny Generator wrapper package for Unity Editor",
+  "dependencies": {
+    "com.terrakote.jenny.core": "1.0.0"
+  }
+}

@@ -4,6 +4,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>$(DefaultNetTargetFramework)</TargetFramework>
     <Version>1.2.0</Version>
+    <Configurations>Debug;Release;Deploy;Deploy</Configurations>
   </PropertyGroup>
 
   <ItemGroup>

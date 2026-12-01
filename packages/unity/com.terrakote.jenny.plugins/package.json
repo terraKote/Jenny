@@ -1,0 +1,9 @@
+{
+  "name": "com.terrakote.jenny.plugins",
+  "version": "1.1.0",
+  "displayName": "Jenny Plugins for Unity Editor",
+  "description": "Jenny Plugins wrapper package for Unity Editor",
+  "dependencies": {
+    "com.terrakote.jenny.core": "1.0.0"
+  }
+}

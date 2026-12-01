@@ -4,6 +4,7 @@
     <TargetFramework>$(DefaultTargetFramework)</TargetFramework>
     <IsPackable>false</IsPackable>
     <IsPublishable>false</IsPublishable>
+    <Configurations>Debug;Release;Deploy;Deploy</Configurations>
   </PropertyGroup>
 
   <ItemGroup>
