@@ -3,7 +3,7 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Text;
 using DesperateDevs.Serialization;
-using TCPeasy;
+using Editor.Sockets;
 using UnityEditor;
 using UnityEngine;
 
@@ -70,27 +70,27 @@ namespace Jenny.Generator.Unity.Editor
             var preferences = GetPreferences();
             _propertiesPath = preferences.PropertiesPath;
             var config = preferences.CreateAndConfigure<CodeGeneratorConfig>();
-            var client = new TcpClientSocket();
+            ISocketClient client = new TcpClientSocketStub();
             client.OnConnected += OnConnected;
             client.OnReceived += OnReceive;
             client.OnDisconnected += OnDisconnect;
             client.Connect(config.Host, config.Port);
         }
 
-        static void OnConnected(TcpClientSocket client)
+        static void OnConnected(ISocketClient client)
         {
             Debug.Log("Connected");
             Debug.Log("Generating...");
             client.Send(Encoding.UTF8.GetBytes($"gen {_propertiesPath}"));
         }
 
-        static void OnReceive(AbstractTcpSocket socket, Socket client, byte[] bytes)
+        static void OnReceive(ISocket socket, Socket client, byte[] bytes)
         {
             Debug.Log("Generated");
             socket.Disconnect();
         }
 
-        static void OnDisconnect(AbstractTcpSocket socket)
+        static void OnDisconnect(ISocket socket)
         {
             Debug.Log("Disconnected");
         }

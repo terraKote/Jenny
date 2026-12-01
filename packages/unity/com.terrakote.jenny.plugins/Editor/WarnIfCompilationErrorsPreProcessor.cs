@@ -17,7 +17,7 @@ namespace Jenny.Plugins.Unity
                 errorMessage = "Cannot generate because Unity is still compiling. Please wait...";
             }
 
-            var assembly = typeof(Editor).Assembly;
+            var assembly = typeof(UnityEditor.Editor).Assembly;
 
             var logEntries = assembly.GetType("UnityEditorInternal.LogEntries")
                              ?? assembly.GetType("UnityEditor.LogEntries");
